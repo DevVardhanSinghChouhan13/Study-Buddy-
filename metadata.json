@@ -1,0 +1,6 @@
+{
+  "name": "StudyBuddy",
+  "description": "AI-powered study companion for students with Google account profiles, multimodal AI tutoring, smart note summaries, interactive flashcards, practice quizzes, and focus tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

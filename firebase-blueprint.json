@@ -1,0 +1,229 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Authenticated student account profile and study preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the student." },
+        "displayName": { "type": "string", "description": "Student full or preferred name." },
+        "email": { "type": "string", "description": "Student Google account email (owner-only)." },
+        "photoUrl": { "type": "string", "description": "Optional profile avatar URL." },
+        "institution": { "type": "string", "description": "School, college, or university name." },
+        "majorOrTrack": { "type": "string", "description": "Academic major, degree, or track." },
+        "academicLevel": {
+          "type": "string",
+          "enum": ["HIGH_SCHOOL", "UNDERGRADUATE", "GRADUATE", "SELF_LEARNER"]
+        },
+        "dailyGoalMinutes": { "type": "integer", "description": "Daily study goal in minutes." },
+        "subjects": { "type": "array", "description": "Active study subjects (max 12)." },
+        "tutorStyle": {
+          "type": "string",
+          "enum": ["SOCRATIC", "CONCISE", "STEP_BY_STEP", "EXAM_PREP"]
+        },
+        "onboardingComplete": { "type": "boolean", "description": "Whether initial student account setup is finished." },
+        "totalFocusMinutes": { "type": "integer", "description": "Cumulative logged focus minutes." },
+        "totalQuizzesCompleted": { "type": "integer", "description": "Cumulative completed AI quizzes." },
+        "studyStreakDays": { "type": "integer", "description": "Active consecutive study days." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "institution",
+        "majorOrTrack",
+        "academicLevel",
+        "dailyGoalMinutes",
+        "subjects",
+        "tutorStyle",
+        "onboardingComplete",
+        "totalFocusMinutes",
+        "totalQuizzesCompleted",
+        "studyStreakDays",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyNote": {
+      "title": "StudyNote",
+      "description": "Student lecture/study note with AI summary and extracted key concepts.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "rawContent": { "type": "string" },
+        "aiSummary": { "type": "string" },
+        "keyConcepts": { "type": "array" },
+        "starred": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "userId",
+        "title",
+        "subject",
+        "rawContent",
+        "aiSummary",
+        "keyConcepts",
+        "starred",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FlashcardDeck": {
+      "title": "FlashcardDeck",
+      "description": "Deck metadata for AI-generated or custom study flashcards.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "cardCount": { "type": "integer" },
+        "masteredCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "subject", "cardCount", "masteredCount", "createdAt", "updatedAt"]
+    },
+    "FlashcardItem": {
+      "title": "FlashcardItem",
+      "description": "Individual flashcard inside a flashcard deck.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "deckId": { "type": "string" },
+        "front": { "type": "string" },
+        "back": { "type": "string" },
+        "hint": { "type": "string" },
+        "mastered": { "type": "boolean" },
+        "reviewCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "deckId", "front", "back", "hint", "mastered", "reviewCount", "createdAt", "updatedAt"]
+    },
+    "TutorSession": {
+      "title": "TutorSession",
+      "description": "Multi-turn AI Study Tutor conversation session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "tutorMode": { "type": "string", "enum": ["SOCRATIC", "CONCISE", "STEP_BY_STEP", "EXAM_PREP"] },
+        "messageCount": { "type": "integer" },
+        "lastMessagePreview": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "subject", "tutorMode", "messageCount", "lastMessagePreview", "createdAt", "updatedAt"]
+    },
+    "TutorMessage": {
+      "title": "TutorMessage",
+      "description": "Individual user or AI tutor turn within a chat session.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "sessionId": { "type": "string" },
+        "sender": { "type": "string", "enum": ["USER", "MODEL"] },
+        "text": { "type": "string" },
+        "hasAttachment": { "type": "boolean" },
+        "attachmentLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "sessionId", "sender", "text", "hasAttachment", "attachmentLabel", "createdAt", "updatedAt"]
+    },
+    "StudyQuiz": {
+      "title": "StudyQuiz",
+      "description": "AI-generated practice quiz attempt and score.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["FOUNDATIONAL", "INTERMEDIATE", "EXAM_READY"] },
+        "questionCount": { "type": "integer" },
+        "score": { "type": "integer" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "subject", "difficulty", "questionCount", "score", "completed", "createdAt", "updatedAt"]
+    },
+    "QuizQuestionItem": {
+      "title": "QuizQuestionItem",
+      "description": "Individual multiple-choice question in a practice quiz.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "quizId": { "type": "string" },
+        "prompt": { "type": "string" },
+        "options": { "type": "array" },
+        "correctIndex": { "type": "integer" },
+        "selectedIndex": { "type": "integer" },
+        "explanation": { "type": "string" },
+        "orderIndex": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "quizId", "prompt", "options", "correctIndex", "selectedIndex", "explanation", "orderIndex", "createdAt", "updatedAt"]
+    },
+    "FocusSessionRecord": {
+      "title": "FocusSessionRecord",
+      "description": "Completed Pomodoro or deep-focus study session log.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "subject": { "type": "string" },
+        "taskLabel": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "mode": { "type": "string", "enum": ["POMODORO", "DEEP_WORK", "QUICK_REVIEW"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "subject", "taskLabel", "durationMinutes", "mode", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Owner-only student account profile, preferences, and cumulative stats."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/StudyNote" },
+      "description": "Student study notes and AI-generated summaries."
+    },
+    "/users/{userId}/decks/{deckId}": {
+      "schema": { "$ref": "#/entities/FlashcardDeck" },
+      "description": "Student flashcard decks."
+    },
+    "/users/{userId}/decks/{deckId}/cards/{cardId}": {
+      "schema": { "$ref": "#/entities/FlashcardItem" },
+      "description": "Flashcards inside a deck."
+    },
+    "/users/{userId}/chatSessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/TutorSession" },
+      "description": "AI tutor chat sessions."
+    },
+    "/users/{userId}/chatSessions/{sessionId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/TutorMessage" },
+      "description": "Messages within an AI tutor chat session."
+    },
+    "/users/{userId}/quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/StudyQuiz" },
+      "description": "Student practice quizzes."
+    },
+    "/users/{userId}/quizzes/{quizId}/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/QuizQuestionItem" },
+      "description": "Questions inside a practice quiz."
+    },
+    "/users/{userId}/studySessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/FocusSessionRecord" },
+      "description": "Logged focus and Pomodoro study sessions."
+    }
+  }
+}
